@@ -1,34 +1,152 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827"><title>AI Video Studio</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>AI Video Studio</title>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#eef3ff;font:16px system-ui,Arial}
-main{max-width:760px;margin:auto;padding:20px}.hero{padding:22px 0 14px}.tag{color:#8fb7ff;font-size:12px;letter-spacing:2px;font-weight:700}
-h1{font-size:32px;line-height:1.1;margin:8px 0}p{color:#aebbd0;line-height:1.5}.panel{background:#141f31;border:1px solid #26364e;border-radius:16px;padding:16px;margin:14px 0}
-label{display:block;font-weight:650;margin:12px 0 7px}textarea,input,select{width:100%;background:#0c1524;color:#fff;border:1px solid #35445c;border-radius:10px;padding:12px;font:inherit}
-textarea{min-height:170px;resize:vertical}button,.download{border:0;border-radius:11px;padding:13px 16px;background:#3478f6;color:white;font-weight:750;font-size:15px;width:100%;margin-top:12px;cursor:pointer;text-decoration:none;display:block;text-align:center}
-.secondary{background:#26364e}.hint{font-size:12px;color:#9eabc0}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.status{white-space:pre-wrap;color:#b8d0ff;font-size:14px;margin-top:12px}
-#results{display:grid;grid-template-columns:1fr 1fr;gap:10px}.clip{background:#0b1524;border-radius:10px;overflow:hidden;border:1px solid #34445c}.clip video{width:100%;aspect-ratio:9/16;object-fit:cover}.clip small{display:block;padding:7px;color:#b8c5d8}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#eef3ff;font:16px system-ui,Arial}
+main{max-width:760px;margin:auto;padding:20px}
+.hero{padding:22px 0 14px}
+.tag{color:#8fb7ff;font-size:12px;letter-spacing:2px;font-weight:700}
+h1{font-size:32px;line-height:1.1;margin:8px 0}
+p{color:#aebbd0;line-height:1.5}
+.panel{background:#141f31;border:1px solid #26364e;border-radius:16px;padding:16px;margin:14px 0}
+label{display:block;font-weight:650;margin:12px 0 7px}
+textarea,input,select{width:100%;background:#0c1524;color:#fff;border:1px solid #35445c;border-radius:10px;padding:12px;font:inherit}
+textarea{min-height:170px;resize:vertical}
+button,.download{border:0;border-radius:11px;padding:13px 16px;background:#3478f6;color:white;font-weight:750;font-size:15px;width:100%;margin-top:12px;cursor:pointer;text-decoration:none;display:block;text-align:center}
+.secondary{background:#26364e}
+.hint{font-size:12px;color:#9eabc0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.status{white-space:pre-wrap;color:#b8d0ff;font-size:14px;margin-top:12px}
+#results{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.clip{background:#0b1524;border-radius:10px;overflow:hidden;border:1px solid #34445c}
+.clip video{width:100%;aspect-ratio:9/16;object-fit:cover}
+.clip small{display:block;padding:7px;color:#b8c5d8}
 @media(max-width:460px){main{padding:15px}.row{grid-template-columns:1fr}h1{font-size:29px}}
-</style></head><body><main>
-<div class="hero"><div class="tag">YOUR PERSONAL VIDEO WORKSHOP</div><h1>Turn your script into a video.</h1><p>Write or paste a script, choose a narrator and let the studio find real stock footage for your video.</p></div>
-<div class="panel">
-<label for="key">Pexels API key</label><input id="key" type="password" placeholder="Paste your free Pexels API key">
-<div class="hint">Get a free key at <a href="https://www.pexels.com/api/" target="_blank">pexels.com/api</a>. This starter version keeps it in this browser session only.</div>
-<label for="script">Your narration script</label><textarea id="script" placeholder="Paste your documentary, story or short-video script here..."></textarea>
-<div class="row"><div><label for="voice">Narrator voice</label><select id="voice"></select></div><div><label for="format">Video format</label><select id="format"><option value="portrait">Shorts / TikTok (9:16)</option><option value="landscape">YouTube long video (16:9)</option></select></div></div>
-<label for="title">Video topic / title</label><input id="title" placeholder="e.g. The mystery of the Maya civilization">
-<label for="queries">Footage search ideas (one per line)</label><textarea id="queries" style="min-height:95px" placeholder="ancient Maya ruins&#10;jungle aerial footage&#10;Mayan pyramid"></textarea>
-<button class="secondary" id="preview">Preview narration</button><button id="make">Create my video</button>
-<div class="status" id="status">Ready when you are.</div><a id="download" class="download" hidden>Download finished MP4</a>
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+<div class="tag">YOUR PERSONAL VIDEO WORKSHOP</div>
+<h1>Turn your script into a video.</h1>
+<p>Write or paste a script, choose a narrator and let the studio find real stock footage for your video.</p>
 </div>
-<div class="panel"><h2 style="margin-top:0">Find footage first</h2><p class="hint">Search Pexels and preview clips before generating.</p><input id="search" placeholder="e.g. ancient ruins, ocean, city at night"><button class="secondary" id="find">Search stock footage</button><div id="results"></div></div>
-<p class="hint">Use only footage whose license permits your intended use. Keep creator credits where required. Free service quotas and hosting limits may apply.</p>
+
+<div class="panel">
+<p class="hint">Connected to Pixabay stock footage. No API key needed here.</p>
+
+<label for="script">Your narration script</label>
+<textarea id="script" placeholder="Paste your documentary, story or short-video script here..."></textarea>
+
+<div class="row">
+<div>
+<label for="voice">Narrator voice</label>
+<select id="voice"></select>
+</div>
+<div>
+<label for="format">Video format</label>
+<select id="format">
+<option value="portrait">Shorts / TikTok (9:16)</option>
+<option value="landscape">YouTube long video (16:9)</option>
+</select>
+</div>
+</div>
+
+<label for="title">Video topic / title</label>
+<input id="title" placeholder="e.g. The mystery of the Maya civilization">
+
+<label for="queries">Footage search ideas (one per line)</label>
+<textarea id="queries" style="min-height:95px" placeholder="ancient Maya ruins&#10;jungle aerial footage&#10;Mayan pyramid"></textarea>
+
+<button class="secondary" id="preview">Preview narration</button>
+<button id="make">Create my video</button>
+
+<div class="status" id="status">Ready when you are.</div>
+<a id="download" class="download" hidden>Download finished MP4</a>
+</div>
+
+<div class="panel">
+<h2 style="margin-top:0">Find footage first</h2>
+<p class="hint">Search Pixabay and preview clips before generating.</p>
+<input id="search" placeholder="e.g. ancient ruins, ocean, city at night">
+<button class="secondary" id="find">Search stock footage</button>
+<div id="results"></div>
+</div>
+
+<p class="hint">Footage provided by Pixabay. Check the applicable license before using clips. Free service quotas and hosting limits may apply.</p>
 </main>
+
 <script>
-const $=id=>document.getElementById(id), status=t=>$('status').textContent=t;
-(async()=>{try{let v=await fetch('/api/voices').then(r=>r.json());$('voice').innerHTML=v.map(x=>`<option value="${x.id}">${x.name}</option>`).join('')}catch(e){status('Could not load voice list.')}})();
-$('preview').onclick=()=>{let s=$('script').value.trim();if(!s)return status('Paste a script first.');if(!('speechSynthesis'in window))return status('Speech preview is not supported in this browser.');speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s);u.lang='en-US';speechSynthesis.speak(u);status('Playing a device voice preview. Final video uses the selected online narrator.');};
-$('find').onclick=async()=>{let q=$('search').value.trim();if(!q)return;status('Searching Pexels...');try{let r=await fetch('/api/search?q='+encodeURIComponent(q),{headers:{'x-pexels-key':$('key').value}});let d=await r.json();if(!r.ok)throw Error(d.detail||'Search failed');$('results').innerHTML=d.map(x=>`<div class="clip"><video src="${x.url}" controls muted playsinline></video><small>${x.duration}s · ${x.photographer}</small></div>`).join('')||'No clips found';status('Found '+d.length+' clips.');}catch(e){status(e.message)}};
-$('make').onclick=async()=>{let script=$('script').value.trim();if(!script)return status('Paste your script first.');let key=$('key').value.trim();if(!key)return status('Add your free Pexels API key first.');let queries=$('queries').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!queries.length)queries=[$('title').value||'cinematic documentary'];$('download').hidden=true;status('Creating narration and finding stock footage. Keep this page open...');try{let r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json','x-pexels-key':key},body:JSON.stringify({script,title:$('title').value,voice:$('voice').value,orientation:$('format').value,footage_queries:queries})});let d=await r.json();if(!r.ok)throw Error(d.detail||'Generation failed');$('download').href=d.download;$('download').hidden=false;status('Your video is ready!');}catch(e){status(e.message)}};
-</script></body></html>
+const $=id=>document.getElementById(id);
+const status=t=>$('status').textContent=t;
+
+(async()=>{
+try{
+let v=await fetch('/api/voices').then(r=>r.json());
+$('voice').innerHTML=v.map(x=>`<option value="${x.id}">${x.name}</option>`).join('');
+}catch(e){status('Could not load voice list.');}
+})();
+
+$('preview').onclick=()=>{
+let s=$('script').value.trim();
+if(!s)return status('Paste a script first.');
+if(!('speechSynthesis'in window))return status('Speech preview is not supported in this browser.');
+speechSynthesis.cancel();
+let u=new SpeechSynthesisUtterance(s);
+u.lang='en-US';
+speechSynthesis.speak(u);
+status('Playing a device voice preview. Final video uses the selected online narrator.');
+};
+
+$('find').onclick=async()=>{
+let q=$('search').value.trim();
+if(!q)return status('Enter a search topic first.');
+status('Searching Pixabay...');
+try{
+let r=await fetch('/api/search?q='+encodeURIComponent(q));
+let d=await r.json();
+if(!r.ok)throw Error(d.detail||'Search failed');
+$('results').innerHTML=d.map(x=>`<div class="clip"><video src="${x.url}" controls muted playsinline></video><small>${x.duration}s · ${x.photographer}</small><a href="${x.page}" target="_blank" rel="noopener" style="display:block;padding:7px;color:#8fb7ff">View on Pixabay</a></div>`).join('')||'No clips found';
+status('Found '+d.length+' clips.');
+}catch(e){status(e.message);}
+};
+
+$('make').onclick=async()=>{
+let script=$('script').value.trim();
+if(!script)return status('Paste your script first.');
+
+let queries=$('queries').value.split('\n').map(x=>x.trim()).filter(Boolean);
+if(!queries.length)queries=[$('title').value||'cinematic documentary'];
+
+$('download').hidden=true;
+status('Creating narration and finding Pixabay footage. Keep this page open...');
+
+try{
+let r=await fetch('/api/generate',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({
+script,
+title:$('title').value,
+voice:$('voice').value,
+orientation:$('format').value,
+footage_queries:queries
+})
+});
+let d=await r.json();
+if(!r.ok)throw Error(d.detail||'Generation failed');
+$('download').href=d.download;
+$('download').hidden=false;
+status('Your video is ready!');
+}catch(e){status(e.message);}
+};
+</script>
+</body>
+</html>
